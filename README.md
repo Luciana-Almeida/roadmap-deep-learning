@@ -12,6 +12,24 @@ App web que organiza o meu estudo da Especialização em Deep Learning do CIn/UF
 - **Planejamento da semana:** monta a semana de estudo e envia para o Google Agenda. Um painel liga o estudo também a Tarefas, Docs e Drive.
 - **Funciona offline:** é instalável como PWA e sincroniza o progresso entre dispositivos.
 
+## Telas
+
+**Painel do roadmap:** progresso geral, tópicos por situação e busca por conceito.
+
+![Painel do roadmap de Machine Learning](docs/telas/01-painel-roadmap.png)
+
+**Fluxograma por módulos:** cada tópico mostra a situação, os subtópicos estudados e as aulas ligadas a ele.
+
+![Fluxograma do roadmap por módulos](docs/telas/02-fluxograma-modulos.png)
+
+**Tópico ligado à especialização:** cada tópico do roadmap aponta a matéria correspondente no CIn/UFPE e as aulas já cadastradas no cronograma.
+
+![Tópico do roadmap com a matéria correspondente da especialização](docs/telas/03-topico-e-materia.png)
+
+**Aula com sugestões da IA:** vídeos, atividades, exercícios e material de estudo para cada aula, com busca de vídeos reais no YouTube.
+
+![Aula com vídeos sugeridos pela IA](docs/telas/04-aula-videos-ia.png)
+
 ## Decisões técnicas
 
 - **As chaves ficam no servidor.** O navegador nunca vê a chave do Gemini: um servidor Express faz as chamadas (`/api/mentor/chat`, `/api/suggest-exercises`, `/api/suggest-topics`, `/api/suggest-video`).
