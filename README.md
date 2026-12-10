@@ -1,10 +1,9 @@
 # Mentor-Core: roadmap de Deep Learning com mentor de IA
 
-App web que organiza o meu estudo da Especialização em Deep Learning do CIn/UFPE. Ele junta três camadas num lugar só e usa o Gemini como mentor:
+App web que organiza o meu estudo da Especialização em Deep Learning do CIn/UFPE. Ele junta duas camadas num lugar só e usa o Gemini como mentor:
 
 1. **Roadmap de Machine Learning** (baseado no roadmap.sh), que é a espinha do estudo;
-2. **As 14 matérias da especialização**, para conferir que o conteúdo oficial está coberto;
-3. **Projetos de IA aplicada ao Direito**, encaixados nas etapas do roadmap em que cada um passa a ser possível.
+2. **As 14 matérias da especialização**, para conferir que o conteúdo oficial está coberto.
 
 ## O que ele faz
 
@@ -17,7 +16,7 @@ App web que organiza o meu estudo da Especialização em Deep Learning do CIn/UF
 
 - **As chaves ficam no servidor.** O navegador nunca vê a chave do Gemini: um servidor Express faz as chamadas (`/api/mentor/chat`, `/api/suggest-exercises`, `/api/suggest-topics`, `/api/suggest-video`).
 - **Resiliência à cota da API:** quando o modelo principal está sobrecarregado ou estoura a cota, o servidor tenta um modelo mais leve e, se preciso, uma segunda chave. O usuário recebe um aviso claro, em vez de um erro genérico.
-- **Dados do estudo separados da interface:** roadmap, matérias e projetos ficam em `src/data/`. Mudar o plano de estudo não exige mexer em componente.
+- **Dados do estudo separados da interface:** roadmap e matérias ficam em `src/data/`. Mudar o plano de estudo não exige mexer em componente.
 
 ## Como rodar
 

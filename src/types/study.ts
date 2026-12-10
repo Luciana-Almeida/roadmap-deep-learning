@@ -70,8 +70,6 @@ export interface AppStudyState {
   lastSyncedAt?: string;
   roadmapProgress?: Record<string, 'pending' | 'in_progress' | 'completed'>;
   roadmapSubtopicProgress?: Record<string, boolean>;
-  legalProjectsProgress?: Record<string, 'pending' | 'in_progress' | 'completed'>;
-  legalProjectStepsProgress?: Record<string, boolean>;
   schedule?: ScheduleSession[];
   errorLogs?: ErrorLogEntry[];
   activeAccount?: WorkspaceAccountType;

@@ -19,7 +19,7 @@ import {
   Briefcase,
   RotateCcw,
 } from 'lucide-react';
-import { RoadmapNode, RoadmapSection, RoadmapItemStatus, RoadmapCategory, LegalAIProject } from '../../types/roadmap';
+import { RoadmapNode, RoadmapSection, RoadmapItemStatus, RoadmapCategory } from '../../types/roadmap';
 import { AppStudyState, Lesson } from '../../types/study';
 import { MACHINE_LEARNING_ROADMAP } from '../../data/roadmapData';
 import { resetAllProgress } from '../../services/storageService';
@@ -29,7 +29,6 @@ import {
 } from '../../utils/roadmapStatus';
 import { RoadmapNodeDetailModal } from './RoadmapNodeDetailModal';
 import { RoadmapFlowchart } from './RoadmapFlowchart';
-import { LegalProjectModal } from './LegalProjectModal';
 
 interface Props {
   state: AppStudyState;
@@ -53,7 +52,6 @@ export const RoadmapView: React.FC<Props> = ({
   const [selectedCategory, setSelectedCategory] = useState<'all' | RoadmapCategory>('all');
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<'all' | RoadmapItemStatus>('all');
   const [activeDetailNode, setActiveDetailNode] = useState<RoadmapNode | null>(null);
-  const [selectedLegalProject, setSelectedLegalProject] = useState<LegalAIProject | null>(null);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   // Flatten all nodes for quick calculations
@@ -72,58 +70,6 @@ export const RoadmapView: React.FC<Props> = ({
   // Compute status for a node (uses manual override in state if exists, else checks lessons)
   const getNodeStatus = (node: RoadmapNode): RoadmapItemStatus =>
     getNodeStatusShared(node, state.lessons, state.subjects, state.roadmapProgress);
-
-  // Compute status for a legal AI project
-  const getLegalProjectStatus = (project: LegalAIProject): 'pending' | 'in_progress' | 'completed' => {
-    if (state.legalProjectsProgress && state.legalProjectsProgress[project.id]) {
-      return state.legalProjectsProgress[project.id];
-    }
-
-    if (project.steps && project.steps.length > 0) {
-      const stepsProgress = state.legalProjectStepsProgress || {};
-      const doneCount = project.steps.filter((s) => stepsProgress[s.id]).length;
-      if (doneCount === project.steps.length) return 'completed';
-      if (doneCount > 0) return 'in_progress';
-      return 'pending';
-    }
-
-    const linked = state.lessons.filter((l) => {
-      const sub = state.subjects.find((s) => s.id === l.subjectId);
-      return sub && project.linkedSubjectCodes.includes(sub.code);
-    });
-    if (linked.length > 0 && linked.every((l) => l.status === 'concluida')) {
-      return 'completed';
-    }
-    if (linked.length > 0 && linked.some((l) => l.status === 'em_andamento' || l.status === 'concluida')) {
-      return 'in_progress';
-    }
-    return 'pending';
-  };
-
-  const handleUpdateLegalProjectStatus = (projectId: string, status: 'pending' | 'in_progress' | 'completed' | null) => {
-    onUpdateState((prev) => {
-      const updated = { ...(prev.legalProjectsProgress || {}) };
-      if (status === null) {
-        delete updated[projectId];
-      } else {
-        updated[projectId] = status;
-      }
-      return { ...prev, legalProjectsProgress: updated };
-    });
-  };
-
-  const handleToggleProjectStep = (stepId: string) => {
-    onUpdateState((prev) => {
-      const current = prev.legalProjectStepsProgress || {};
-      return {
-        ...prev,
-        legalProjectStepsProgress: {
-          ...current,
-          [stepId]: !current[stepId],
-        },
-      };
-    });
-  };
 
   // Find linked lessons from the current user schedule
   const getLinkedLessons = (node: RoadmapNode): Lesson[] =>
@@ -416,10 +362,8 @@ export const RoadmapView: React.FC<Props> = ({
           sections={filteredSections}
           state={state}
           onSelectNode={(node) => setActiveDetailNode(node)}
-          onSelectLegalProject={(proj) => setSelectedLegalProject(proj)}
           getLinkedLessons={getLinkedLessons}
           getNodeStatus={getNodeStatus}
-          getLegalProjectStatus={getLegalProjectStatus}
         />
       ) : (
         /* Sections and Cards */
@@ -631,25 +575,6 @@ export const RoadmapView: React.FC<Props> = ({
           onUpdateSchedule={(newSchedule) =>
             onUpdateState((prev) => ({ ...prev, schedule: newSchedule }))
           }
-        />
-      )}
-
-      {/* Legal AI Project Modal */}
-      {selectedLegalProject && (
-        <LegalProjectModal
-          project={selectedLegalProject}
-          isOpen={true}
-          onClose={() => setSelectedLegalProject(null)}
-          status={getLegalProjectStatus(selectedLegalProject)}
-          onChangeStatus={(st) => {
-            const current = getLegalProjectStatus(selectedLegalProject);
-            handleUpdateLegalProjectStatus(selectedLegalProject.id, st === current ? null : st);
-          }}
-          subjects={state.subjects}
-          lessons={state.lessons}
-          onOpenLesson={onOpenLesson}
-          stepsProgress={state.legalProjectStepsProgress || {}}
-          onToggleStep={handleToggleProjectStep}
         />
       )}
 

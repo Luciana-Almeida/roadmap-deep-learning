@@ -32,7 +32,7 @@ import { googleCalendarService } from '../../services/googleCalendarService';
 import { googleTasksService } from '../../services/googleTasksService';
 
 // Derives the lesson's effective status from its videos/activities/exercises progress.
-// Mirrors the same manual-override-wins pattern already used for roadmap nodes and legal projects.
+// Mirrors the same manual-override-wins pattern already used for roadmap nodes .
 function deriveLessonStatus(lesson: Lesson): Lesson['status'] {
   const videos = lesson.videos || [];
   const activities = lesson.activities || [];

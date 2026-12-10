@@ -9,7 +9,6 @@ export const INITIAL_STUDY_STATE: AppStudyState = {
   lastSyncedAt: new Date().toISOString(),
   roadmapProgress: {},
   roadmapSubtopicProgress: {},
-  legalProjectsProgress: {},
 
   subjects: [
     {

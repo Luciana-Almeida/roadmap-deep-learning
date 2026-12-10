@@ -23,8 +23,6 @@ export function resetAllProgress(currentState: AppStudyState): AppStudyState {
     lessons: resetLessons,
     roadmapProgress: {},
     roadmapSubtopicProgress: {},
-    legalProjectsProgress: {},
-    legalProjectStepsProgress: {},
   };
 }
 

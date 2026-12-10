@@ -3,7 +3,6 @@ import {
   CheckCircle2,
   Clock,
   Circle,
-  Briefcase,
   ChevronRight,
   BookOpen,
   Sparkles,
@@ -14,35 +13,25 @@ import {
   FileCode,
   Zap,
 } from 'lucide-react';
-import { RoadmapNode, RoadmapSection, LegalAIProject, RoadmapItemStatus } from '../../types/roadmap';
+import { RoadmapNode, RoadmapSection, RoadmapItemStatus } from '../../types/roadmap';
 import { AppStudyState, Lesson } from '../../types/study';
-import { LEGAL_AI_PROJECTS } from '../../data/legalProjectsData';
 
 interface Props {
   sections: RoadmapSection[];
   state: AppStudyState;
   onSelectNode: (node: RoadmapNode) => void;
-  onSelectLegalProject: (project: LegalAIProject) => void;
   getLinkedLessons: (node: RoadmapNode) => Lesson[];
   getNodeStatus: (node: RoadmapNode) => RoadmapItemStatus;
-  getLegalProjectStatus: (project: LegalAIProject) => 'pending' | 'in_progress' | 'completed';
 }
 
 export const RoadmapFlowchart: React.FC<Props> = ({
   sections,
   state,
   onSelectNode,
-  onSelectLegalProject,
   getLinkedLessons,
   getNodeStatus,
-  getLegalProjectStatus,
 }) => {
   const [highlightedCategory, setHighlightedCategory] = useState<string | null>(null);
-
-  // Helper to group legal projects by their afterRoadmapStage
-  const getProjectsForStage = (stageId: string) => {
-    return LEGAL_AI_PROJECTS.filter((p) => p.afterRoadmapStage === stageId);
-  };
 
   return (
     <div className="w-full space-y-6">
@@ -54,10 +43,10 @@ export const RoadmapFlowchart: React.FC<Props> = ({
           </div>
           <div>
             <h3 className="font-heading font-semibold text-xs sm:text-sm text-[#ffffff]">
-              Fluxograma Visual Contínuo (Trilha Machine Learning + IA no Direito)
+              Fluxograma Visual Contínuo (Trilha Machine Learning)
             </h3>
             <p className="text-[11px] text-[#667085]">
-              Siga o fluxo de cima para baixo. Os marcos práticos de Direito conectam a teoria aos seus projetos reais.
+              Siga o fluxo de cima para baixo.
             </p>
           </div>
         </div>
@@ -75,10 +64,6 @@ export const RoadmapFlowchart: React.FC<Props> = ({
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#f8f9fa] border border-[#d0d5dd] text-[#475467]">
             <Circle className="w-3.5 h-3.5 text-[#98a2b3]" />
             <span>A Estudar</span>
-          </div>
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#eff8ff] border border-[#b2ddff] text-[#175cd3] font-bold">
-            <Briefcase className="w-3.5 h-3.5 text-[#175cd3]" />
-            <span>Projeto Jurídico</span>
           </div>
         </div>
       </div>
@@ -100,7 +85,6 @@ export const RoadmapFlowchart: React.FC<Props> = ({
         {/* Loop through sections */}
         <div className="w-full max-w-5xl space-y-12 relative z-10">
           {sections.map((section, sIdx) => {
-            const projectsAfterThis = getProjectsForStage(section.id);
             const isHovered = highlightedCategory === section.id;
 
             return (
@@ -213,100 +197,6 @@ export const RoadmapFlowchart: React.FC<Props> = ({
                   })}
                 </div>
 
-                {/* PRACTICAL LEGAL AI PROJECTS MILESTONE (Integrated directly into the roadmap flow!) */}
-                {projectsAfterThis.length > 0 && (
-                  <div className="w-full my-6 flex flex-col items-center">
-                    <div className="w-0.5 h-6 bg-[#4a6b94] opacity-50 mb-2" />
-                    
-                    {projectsAfterThis.map((project) => {
-                      const projStatus = getLegalProjectStatus(project);
-                      const statusStyle = {
-                        completed: {
-                          border: 'border-[#a6f4c5]',
-                          bg: 'bg-[#f6fef9]',
-                          badge: 'bg-[#ecfdf3] text-[#027a48] border-[#a6f4c5]',
-                          label: 'Projeto Concluído',
-                          icon: <CheckCircle2 className="w-4 h-4 text-[#12b76a]" />,
-                        },
-                        in_progress: {
-                          border: 'border-[#b9e6fe]',
-                          bg: 'bg-[#f0f9ff]',
-                          badge: 'bg-[#edf3f8] text-[#1c2a3b] border-[#b3cce2]',
-                          label: 'Em Desenvolvimento',
-                          icon: <Clock className="w-4 h-4 text-[#4a6b94]" />,
-                        },
-                        pending: {
-                          border: 'border-[#fedf89]',
-                          bg: 'bg-[#fffaeb]',
-                          badge: 'bg-[#fff6ed] text-[#b54708] border-[#fedf89]',
-                          label: 'Marco Disponível',
-                          icon: <Briefcase className="w-4 h-4 text-[#b54708]" />,
-                        },
-                      }[projStatus];
-
-                      return (
-                        <div
-                          key={project.id}
-                          onClick={() => onSelectLegalProject(project)}
-                          className={`cursor-pointer w-full max-w-3xl rounded-xl border-2 p-4 sm:p-5 shadow-xs transition hover:shadow-md ${statusStyle.border} ${statusStyle.bg}`}
-                        >
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                            <div className="flex items-center gap-2">
-                              <span className="p-1.5 rounded-lg bg-white border border-[#eaecf0] shadow-2xs">
-                                <Briefcase className="w-4 h-4 text-[#026aa2]" />
-                              </span>
-                              <span className="text-xs font-bold uppercase tracking-wider text-[#026aa2]">
-                                Marco Prático de IA no Direito
-                              </span>
-                            </div>
-                            <span
-                              className={`self-start sm:self-auto px-2.5 py-0.5 rounded-full text-xs font-semibold border flex items-center gap-1.5 ${statusStyle.badge}`}
-                            >
-                              {statusStyle.icon}
-                              <span>{statusStyle.label}</span>
-                            </span>
-                          </div>
-
-                          <h3 className="font-heading font-bold text-base text-[#101828] mb-1">
-                            {project.title}
-                          </h3>
-                          <p className="text-xs text-[#475467] mb-3 leading-relaxed">
-                            {project.shortDescription}
-                          </p>
-
-                          <div className="p-3 rounded-lg bg-white/80 border border-[#eaecf0] text-xs text-[#344054] mb-3">
-                            <span className="font-semibold text-[#101828] block mb-0.5">
-                              Entregável Prático:
-                            </span>
-                            {project.deliverable}
-                          </div>
-
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                            <div className="flex items-center gap-3 text-[#667085]">
-                              <span className="flex items-center gap-1.5">
-                                <span>Matérias CIn:</span>
-                                <span className="font-semibold text-[#344054]">
-                                  {project.linkedSubjectCodes.join(', ')}
-                                </span>
-                              </span>
-                              {project.steps && project.steps.length > 0 && (
-                                <span className="font-semibold text-[#4a6b94]">
-                                  {project.steps.filter((s) => (state.legalProjectStepsProgress || {})[s.id]).length}/{project.steps.length} etapas
-                                </span>
-                              )}
-                            </div>
-                            <span className="text-[#4a6b94] font-semibold flex items-center gap-1 group-hover:underline">
-                              <span>Abrir Detalhes do Projeto</span>
-                              <ChevronRight className="w-4 h-4" />
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-
-                    <div className="w-0.5 h-6 bg-[#4a6b94] opacity-50 mt-2" />
-                  </div>
-                )}
               </div>
             );
           })}

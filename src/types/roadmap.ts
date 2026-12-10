@@ -43,23 +43,3 @@ export interface RoadmapSection {
   nodes: RoadmapNode[];
 }
 
-export interface ProjectStep {
-  id: string;
-  code: string; // ex: "3a", "p1-2" — rótulo curto usado na UI
-  title: string;
-  description: string;
-  hintCategory?: RoadmapCategory; // sugestão visual de módulo relacionado; não bloqueia nada
-}
-
-export interface LegalAIProject {
-  id: string;
-  title: string;
-  shortDescription: string;
-  objective: string;
-  requiredSkills: string[];
-  deliverable: string;
-  afterRoadmapStage: RoadmapCategory;
-  linkedSubjectCodes: string[];
-  steps?: ProjectStep[];
-}
-
