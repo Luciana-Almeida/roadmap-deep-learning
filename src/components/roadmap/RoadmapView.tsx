@@ -335,7 +335,7 @@ export const RoadmapView: React.FC<Props> = ({
                   ? 'bg-white shadow-xs text-[#101828]'
                   : 'text-[#667085] hover:text-[#101828]'
               }`}
-              title="Visualização em Fluxograma Contínuo estilo roadmap.sh com Marcos de IA Jurídica"
+              title="Visualização em Fluxograma Contínuo estilo roadmap.sh"
             >
               <Compass className="w-3.5 h-3.5 text-[#4a6b94]" />
               <span>Fluxograma Visual</span>

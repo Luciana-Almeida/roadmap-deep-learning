@@ -209,11 +209,11 @@ export const RoadmapFlowchart: React.FC<Props> = ({
             <div className="flex items-center justify-center gap-2 mb-1">
               <CheckCircle2 className="w-5 h-5 text-[#12b76a]" />
               <span className="font-heading font-bold text-sm">
-                Trilha Completa & Portfólio de IA Jurídica Concluídos
+                Trilha de Machine Learning Concluída
               </span>
             </div>
             <p className="text-xs text-[#054f31]">
-              Todos os fundamentos dominados, modelos treinados e entregáveis jurídicos validados.
+              Todos os fundamentos dominados e modelos treinados.
             </p>
           </div>
         </div>
