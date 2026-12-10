@@ -1,0 +1,6 @@
+{
+  "name": "Mentor-Core: Plano de Estudos IA no Direito",
+  "description": "Acompanhamento prático das 14 matérias da Especialização em Deep Learning do CIn/UFPE, com aulas, vídeos, atividades, exercícios práticos e sugestões inteligentes de desafios por nível de conhecimento e NotebookLM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

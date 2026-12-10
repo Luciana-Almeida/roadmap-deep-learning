@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Mentor-Core: Plano de Estudos IA no Direito</title>
+    <script>
+      // Filter out benign Vite HMR websocket disconnection errors in AI Studio iframe preview
+      (function() {
+        var OrigWS = window.WebSocket;
+        if (OrigWS) {
+          window.WebSocket = function(url, protocols) {
+            if (protocols === 'vite-hmr' || protocols === 'vite-ping' || (typeof url === 'string' && (url.indexOf('token=') !== -1 || url.indexOf('vite') !== -1))) {
+              var listeners = {};
+              var fakeWS = {
+                url: url,
+                readyState: 1, // OPEN
+                send: function() {},
+                close: function() {},
+                addEventListener: function(event, cb) {
+                  if (!listeners[event]) listeners[event] = [];
+                  listeners[event].push(cb);
+                  if (event === 'open') {
+                    setTimeout(function() { cb({ type: 'open', target: fakeWS }); }, 10);
+                  }
+                },
+                removeEventListener: function(event, cb) {
+                  if (listeners[event]) {
+                    listeners[event] = listeners[event].filter(function(fn) { return fn !== cb; });
+                  }
+                },
+                dispatchEvent: function() { return true; }
+              };
+              return fakeWS;
+            }
+            return new OrigWS(url, protocols);
+          };
+          window.WebSocket.prototype = OrigWS.prototype;
+          window.WebSocket.CONNECTING = OrigWS.CONNECTING;
+          window.WebSocket.OPEN = OrigWS.OPEN;
+          window.WebSocket.CLOSING = OrigWS.CLOSING;
+          window.WebSocket.CLOSED = OrigWS.CLOSED;
+        }
+
+        var isViteLog = function(args) {
+          if (!args) return false;
+          for (var i = 0; i < args.length; i++) {
+            var item = args[i];
+            var str = '';
+            if (typeof item === 'string') {
+              str = item;
+            } else if (item && typeof item === 'object') {
+              str = (item.message || item.stack || item.reason || item.type || '') + ' ' + (item.target ? (item.target.url || '') : '');
+            }
+            if (str && (
+              str.indexOf('[vite]') !== -1 ||
+              str.indexOf('vite-plugin') !== -1 ||
+              str.indexOf('WebSocket') !== -1 ||
+              str.indexOf('websocket') !== -1
+            )) {
+              return true;
+            }
+          }
+          return false;
+        };
+
+        ['error', 'warn', 'log', 'info', 'debug'].forEach(function(method) {
+          var orig = console[method];
+          if (orig) {
+            console[method] = function() {
+              if (isViteLog(arguments)) return;
+              return orig.apply(console, arguments);
+            };
+          }
+        });
+
+        window.addEventListener('error', function(e) {
+          var msg = (e && (e.message || (e.error && e.error.message))) || '';
+          if (typeof msg === 'string' && (
+            msg.indexOf('[vite]') !== -1 ||
+            msg.indexOf('failed to connect to websocket') !== -1 ||
+            msg.indexOf('WebSocket closed') !== -1 ||
+            msg.indexOf('websocket') !== -1
+          )) {
+            e.preventDefault && e.preventDefault();
+            e.stopPropagation && e.stopPropagation();
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(e) {
+          var reason = e && e.reason;
+          var msg = '';
+          if (typeof reason === 'string') {
+            msg = reason;
+          } else if (reason && typeof reason === 'object') {
+            msg = reason.message || reason.stack || reason.type || '';
+          }
+          if (msg && (
+            msg.indexOf('[vite]') !== -1 ||
+            msg.indexOf('failed to connect to websocket') !== -1 ||
+            msg.indexOf('WebSocket closed') !== -1 ||
+            msg.indexOf('websocket') !== -1
+          )) {
+            e.preventDefault && e.preventDefault();
+            e.stopPropagation && e.stopPropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <meta name="description" content="Acompanhamento prático das 14 matérias da Especialização em Deep Learning do CIn/UFPE, com aulas, vídeos, atividades, exercícios práticos e sugestões inteligentes de desafios por nível de conhecimento e NotebookLM." />
+    <meta property="og:title" content="Mentor-Core: Plano de Estudos IA no Direito" />
+    <meta property="og:description" content="Acompanhamento prático das 14 matérias da Especialização em Deep Learning do CIn/UFPE, com aulas, vídeos, atividades, exercícios práticos e sugestões inteligentes de desafios por nível de conhecimento e NotebookLM." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0e1e2d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ML Learn" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body class="bg-canvas text-neutral-900 antialiased selection:bg-accent-200 selection:text-neutral-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

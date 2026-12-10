@@ -1,0 +1,11 @@
+{
+  "projectId": "seu-projeto",
+  "appId": "1:000000000000:web:0000000000000000000000",
+  "apiKey": "sua-chave-web-do-firebase",
+  "authDomain": "seu-projeto.firebaseapp.com",
+  "storageBucket": "seu-projeto.firebasestorage.app",
+  "messagingSenderId": "000000000000",
+  "measurementId": "",
+  "oAuthClientId": "000000000000-xxxxxxxx.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}
